@@ -100,7 +100,7 @@ results in:
 see [[what's the code to create an mcp server w mcp sdk?]]
 ```
 
-### 1.2 NEW RULES (updated from testing)
+### 1.2 new rules
 
 **Cross-references in tangent discovery notes:**
 - Each tangent discovery note's `# references` section MUST include:
@@ -112,7 +112,7 @@ see [[what's the code to create an mcp server w mcp sdk?]]
 - Ensure 4 blank lines before the next section (like `# references`) in the learning note
 
 **Preserve other content:**
-- Keep other content in the learning note as-is (e.g., `# references` section, other headlines like `## defining prompts`, etc.)
+- Keep other content in the learning note as-is (eg., `# references` section, other headlines like `## defining prompts`, etc.)
 
 **Spacing in tangent discovery notes:**
 - Leave exactly 4 blank lines between the last note content line and `# references`
@@ -221,6 +221,6 @@ I'm still available for hire. let's talk!
 #ai #devlife #fediHire #ruby #rails #rubyonrails #rorjobs #rordeveloper #railsdevs #rubyjobs
 ```
 
-## outbox export references
+### outbox export references
 
 for reference, I've exported my outbox data from mastodon and bluesky. you can look at it and see what my "TIL" writing style looks like.
