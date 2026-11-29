@@ -1,0 +1,5 @@
+{
+  "name": "canva",
+  "description": "Canva plugin connecting to Canva's official MCP server for docs, designs, and tables",
+  "version": "1.0.0"
+}

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720, initial-scale=1.0" />
+  <title>til for snes // whats peers (720x1280 @ 24fps)</title>
+  <style>
+    @font-face {
+      font-family: 'Silkscreen';
+      src: url('../assets/fonts/Silkscreen-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: 'Silkscreen';
+      src: url('../assets/fonts/Silkscreen-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: 'ModeSeven';
+      src: url('../assets/fonts/modeseven.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      /* Outer Room & TV Hardware */
+      --bg-room: #090A0D;
+      --tv-shell: #23252B;
+      --tv-shell-edge: #343740;
+      --emu-bezel: #9CA0AC;
+
+      /* CRT Glass & UI */
+      --crt-glass: #202024;
+      --crt-surface: #2C2C32;
+      --crt-border: #3E3E46;
+      --text-crt-primary: #ECECF0;
+      --text-crt-muted: #8E8E96;
+
+      /* Hybrid Brand Accents */
+      --accent-gold: #FFD303;
+      --accent-mint: #3FFF8C;
+
+      /* 4 SNES Dots */
+      --snes-red: #D83B3B;
+      --snes-yellow: #E5B82E;
+      --snes-green: #38A852;
+      --snes-blue: #4572D6;
+
+      /* Typography */
+      --font-crt: 'Silkscreen', monospace;
+      --font-brand: 'ModeSeven', 'JetBrains Mono', monospace;
+
+      /* 9:16 Safe Zones for 720x1280 (2/3 scale of 1080x1920) */
+      --safe-top: 147px;
+      --safe-bottom: 280px;
+      --safe-left: 43px;
+      --safe-right: 80px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: var(--bg-room);
+      color: var(--text-crt-primary);
+      -webkit-font-smoothing: none;
+    }
+
+    .canvas {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(63, 255, 140, 0.05) 0%, transparent 48%),
+        radial-gradient(circle at 50% 40%, #14161B 0%, var(--bg-room) 72%);
+    }
+
+    .safe-stage {
+      position: absolute;
+      top: var(--safe-top);
+      bottom: var(--safe-bottom);
+      left: var(--safe-left);
+      right: var(--safe-right);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+    }
+
+    /* Top Safe Zone */
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      font-family: var(--font-brand);
+      text-transform: lowercase;
+    }
+
+    .context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      background: #12151B;
+      border: 1px solid #282F3B;
+      border-radius: 999px;
+      font-size: 15px;
+      color: var(--text-crt-primary);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .context-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      box-shadow: 0 0 8px rgba(63, 255, 140, 0.65);
+    }
+
+    .mini-snes-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      background: #12151B;
+      border: 1px solid #282F3B;
+      border-radius: 999px;
+    }
+
+    .mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* Retro CRT TV Plastic Shell (597 x 475px) */
+    .tv-shell {
+      position: relative;
+      width: 597px;
+      padding: 17px 21px 32px;
+      background: linear-gradient(180deg, #2B2E36 0%, var(--tv-shell) 100%);
+      border: 2px solid var(--tv-shell-edge);
+      border-radius: 18px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.78),
+        inset 0 2px 3px rgba(255, 255, 255, 0.08);
+    }
+
+    /* 4:3 Emulator Frame (555 x 416px) */
+    .emu-bezel {
+      position: relative;
+      width: 555px;
+      height: 416px;
+      padding: 4px;
+      background: var(--emu-bezel);
+      border-radius: 14px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .crt-glass {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #25252B 0%, #1C1C20 100%);
+      border-radius: 10px;
+      font-family: var(--font-crt);
+    }
+
+    .crt-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      z-index: 20;
+    }
+
+    .crt-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.65);
+      border-radius: 10px;
+      z-index: 21;
+    }
+
+    .crt-glitch-wipe {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(236, 236, 240, 0.14) 0px,
+          rgba(236, 236, 240, 0.14) 8px,
+          rgba(16, 16, 20, 0.88) 8px,
+          rgba(16, 16, 20, 0.88) 18px
+        );
+      z-index: 19;
+    }
+
+    .crt-glitch-wipe.active {
+      display: block;
+    }
+
+    .tv-chin {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-brand);
+      font-size: 10px;
+      color: #777C8A;
+      letter-spacing: 0.8px;
+      text-transform: lowercase;
+    }
+
+    .tv-power {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .power-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      box-shadow: 0 0 8px rgba(63, 255, 140, 0.8);
+    }
+
+    /* Scene Layers inside CRT */
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .scene-layer.active {
+      display: flex;
+    }
+
+    /* Scene 1: Title Screen (matches crt_screen1.png) */
+    .scene-title {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 24px;
+    }
+
+    .title-main {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -1px;
+      color: var(--text-crt-primary);
+      text-shadow: 0 0 6px rgba(236, 236, 240, 0.16);
+    }
+
+    .title-sub {
+      margin-top: 6px;
+      font-size: 25px;
+      color: #C8C8D0;
+    }
+
+    .snes-dots {
+      display: flex;
+      gap: 16px;
+      margin: 15px 0 18px;
+    }
+
+    .snes-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .tagline-primary {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-crt-primary);
+    }
+
+    .tagline-secondary {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-crt-muted);
+    }
+
+    .press-start {
+      margin-top: 32px;
+      font-size: 15px;
+      color: #6E6E78;
+    }
+
+    .press-start.flash-gold {
+      color: var(--accent-gold);
+      text-shadow: 0 0 10px rgba(255, 211, 3, 0.55);
+    }
+
+    .title-footer {
+      margin-top: 22px;
+      font-size: 11px;
+      line-height: 1.65;
+      color: #7A7A84;
+    }
+
+    /* Scene 2+: Chat Screen (matches crt_screen2, crt_screen3, crt_screen4) */
+    .scene-chat {
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 13px 18px 14px;
+    }
+
+    .chat-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      padding: 1px 2px;
+      color: var(--text-crt-primary);
+    }
+
+    .chat-viewport {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 8px 2px 10px;
+      overflow: hidden;
+    }
+
+    .chat-viewport.stream-mode {
+      justify-content: flex-start;
+      padding-top: 16px;
+    }
+
+    .chat-idle {
+      margin: auto 0;
+      text-align: center;
+    }
+
+    .chat-idle h2 {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-crt-primary);
+      margin-bottom: 8px;
+    }
+
+    .chat-idle p {
+      font-size: 11px;
+      color: var(--text-crt-muted);
+    }
+
+    .user-bubble {
+      align-self: flex-end;
+      max-width: 78%;
+      background: var(--crt-surface);
+      border: 1px solid var(--crt-border);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-crt-primary);
+    }
+
+    .assistant-stream {
+      align-self: flex-start;
+      max-width: 96%;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--text-crt-primary);
+      text-shadow: 0 0 5px rgba(236, 236, 240, 0.14);
+      word-break: break-word;
+    }
+
+    .stream-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 13px;
+      margin-left: 3px;
+      vertical-align: -2px;
+      background: var(--accent-mint);
+      box-shadow: 0 0 6px rgba(63, 255, 140, 0.65);
+    }
+
+    .input-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--crt-surface);
+      border: 1px solid var(--crt-border);
+      border-radius: 999px;
+      padding: 6px 9px 6px 14px;
+      margin-bottom: 8px;
+    }
+
+    .input-pill.bottom-docked {
+      margin-bottom: 0;
+    }
+
+    .input-text {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 13px;
+      color: var(--text-crt-primary);
+    }
+
+    .input-text.placeholder {
+      color: var(--text-crt-muted);
+    }
+
+    .cursor-bar {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: var(--accent-gold);
+      box-shadow: 0 0 6px rgba(255, 211, 3, 0.6);
+    }
+
+    .send-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #4E4E58;
+      color: #202024;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .send-btn.ready {
+      background: #ECECF0;
+      color: #141418;
+    }
+
+    .send-btn.pressed {
+      background: var(--accent-gold);
+      color: #141418;
+      box-shadow: 0 0 10px rgba(255, 211, 3, 0.65);
+    }
+
+    .keyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .keyboard.hidden {
+      display: none;
+    }
+
+    .kb-row {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .kb-row.kb-row-bottom {
+      grid-template-columns: 1fr 1fr 4fr 2fr 2fr;
+    }
+
+    .key {
+      height: 25px;
+      background: #2E2E34;
+      border-top: 2px solid #44444E;
+      border-bottom: 2px solid #17171B;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-crt-primary);
+    }
+
+    .key.active {
+      background: var(--accent-gold);
+      border-top-color: #FFE766;
+      border-bottom-color: #B39200;
+      color: #141418;
+      box-shadow: 0 0 10px rgba(255, 211, 3, 0.55);
+    }
+
+    /* CRT Power-Off Collapse */
+    .crt-poweroff-beam {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #101013;
+      z-index: 18;
+    }
+
+    .crt-poweroff-beam.active {
+      display: flex;
+    }
+
+    .beam-line {
+      width: 100%;
+      height: 3px;
+      background: #FFFFFF;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+      transform-origin: center;
+    }
+
+    /* Bottom Safe Zone: Outro CTA Pill only (Q7 = B: no body captions) */
+    .bottom-stage {
+      min-height: 146px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-brand);
+      text-transform: lowercase;
+    }
+
+    .outro-pill {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      background: #12151B;
+      border: 1px solid var(--accent-mint);
+      border-radius: 999px;
+      font-size: 18px;
+      color: var(--text-crt-primary);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      transform-origin: center;
+    }
+
+    .outro-pill.visible {
+      display: inline-flex;
+    }
+
+    .outro-pill .handle {
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-fps="24" data-duration="10">
+    <!-- Background music only (0:00 start, -6dB = 0.50 gain, 0.25s fade-in, 1.2s fade-out) -->
+    <audio
+      id="bg-music"
+      class="clip"
+      src="../assets/audio/6-9-2015%20-%202.mp3"
+      data-start="0"
+      data-duration="10"
+      data-track-index="1"
+      data-volume="0.50"
+      data-fade-in="0.25"
+      data-fade-out="1.2"
+      preload="auto"
+    ></audio>
+
+    <div class="safe-stage">
+      <div class="top-meta">
+        <div class="context-pill">
+          <span class="dot"></span>
+          <span id="context-text">til // peers</span>
+        </div>
+        <div class="mini-snes-badge" aria-hidden="true">
+          <span class="mini-dot" style="background: var(--snes-red)"></span>
+          <span class="mini-dot" style="background: var(--snes-yellow)"></span>
+          <span class="mini-dot" style="background: var(--snes-green)"></span>
+          <span class="mini-dot" style="background: var(--snes-blue)"></span>
+        </div>
+      </div>
+
+      <section class="tv-shell">
+        <div class="emu-bezel">
+          <div class="crt-glass">
+            <!-- Scene 1: Title Screen (0.0s - 1.5s, matches crt_screen1.png) -->
+            <div class="scene-layer scene-title active" id="scene-title" data-start="0" data-duration="1.5">
+              <h1 class="title-main">ChatGPT</h1>
+              <div class="title-sub">for SNES</div>
+              <div class="snes-dots" aria-hidden="true">
+                <span class="snes-dot" style="background: var(--snes-red)"></span>
+                <span class="snes-dot" style="background: var(--snes-yellow)"></span>
+                <span class="snes-dot" style="background: var(--snes-green)"></span>
+                <span class="snes-dot" style="background: var(--snes-blue)"></span>
+              </div>
+              <p class="tagline-primary">An unofficial experiment</p>
+              <p class="tagline-secondary">Not made or endorsed by OpenAI</p>
+              <div class="press-start" id="press-start">Press Start</div>
+              <footer class="title-footer">
+                <div>By Benj Edwards, 2026</div>
+                <div style="color:#62626C">Select: About</div>
+              </footer>
+            </div>
+
+            <!-- Scene 2-3: Chat Screen (1.5s - 8.5s, matches crt_screen2/3/4.png) -->
+            <div class="scene-layer scene-chat" id="scene-chat" data-start="1.5" data-duration="7.0">
+              <header class="chat-top-bar">
+                <span>ChatGPT for SNES <span style="color:#8E8E96;font-size:12px">v</span></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 5H13V7H6V18H17V11H19V20H4V5Z" fill="#ECECF0"/>
+                  <path d="M18 3L21 6L13 14H10V11L18 3Z" fill="#ECECF0"/>
+                </svg>
+              </header>
+
+              <div class="chat-viewport" id="chat-viewport">
+                <div class="chat-idle" id="chat-idle">
+                  <h2>What can I help with?</h2>
+                  <p>ChatGPT for SNES can make mistakes.</p>
+                </div>
+                <div class="user-bubble" id="user-bubble" style="display:none"></div>
+                <div class="assistant-stream" id="assistant-stream" style="display:none"></div>
+              </div>
+
+              <div class="input-pill" id="input-pill">
+                <div class="input-text placeholder" id="input-text">
+                  <span id="typed-prompt">Ask anything</span>
+                  <span class="cursor-bar" id="cursor-bar" style="display:none"></span>
+                </div>
+                <div class="send-btn" id="send-btn">^</div>
+              </div>
+
+              <div class="keyboard" id="snes-keyboard">
+                <div class="kb-row">
+                  <div class="key" data-k="1">1</div><div class="key" data-k="2">2</div><div class="key" data-k="3">3</div><div class="key" data-k="4">4</div><div class="key" data-k="5">5</div>
+                  <div class="key" data-k="6">6</div><div class="key" data-k="7">7</div><div class="key" data-k="8">8</div><div class="key" data-k="9">9</div><div class="key" data-k="0">0</div>
+                </div>
+                <div class="kb-row">
+                  <div class="key" data-k="q">q</div><div class="key" data-k="w">w</div><div class="key" data-k="e">e</div><div class="key" data-k="r">r</div><div class="key" data-k="t">t</div>
+                  <div class="key" data-k="y">y</div><div class="key" data-k="u">u</div><div class="key" data-k="i">i</div><div class="key" data-k="o">o</div><div class="key" data-k="p">p</div>
+                </div>
+                <div class="kb-row">
+                  <div class="key" data-k="a">a</div><div class="key" data-k="s">s</div><div class="key" data-k="d">d</div><div class="key" data-k="f">f</div><div class="key" data-k="g">g</div>
+                  <div class="key" data-k="h">h</div><div class="key" data-k="j">j</div><div class="key" data-k="k">k</div><div class="key" data-k="l">l</div><div class="key" data-k="'">'</div>
+                </div>
+                <div class="kb-row">
+                  <div class="key" data-k="z">z</div><div class="key" data-k="x">x</div><div class="key" data-k="c">c</div><div class="key" data-k="v">v</div><div class="key" data-k="b">b</div>
+                  <div class="key" data-k="n">n</div><div class="key" data-k="m">m</div><div class="key" data-k=",">,</div><div class="key" data-k=".">.</div><div class="key" data-k="?">?</div>
+                </div>
+                <div class="kb-row kb-row-bottom">
+                  <div class="key" data-k="!">!</div><div class="key" data-k="-">-</div><div class="key" data-k=" ">space</div><div class="key" data-k="del">del</div><div class="key" data-k="send">^</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CRT Power-Off Collapse (8.5s - 10.0s) -->
+            <div class="crt-poweroff-beam" id="poweroff-beam" data-start="8.5" data-duration="1.5">
+              <div class="beam-line" id="beam-line"></div>
+            </div>
+
+            <div class="crt-glitch-wipe" id="crt-glitch"></div>
+            <div class="crt-scanlines"></div>
+            <div class="crt-vignette"></div>
+          </div>
+        </div>
+
+        <div class="tv-chin">
+          <span>av-1 // snes</span>
+          <span class="tv-power">
+            <span class="power-led" id="power-led"></span>
+            <span>power</span>
+          </span>
+        </div>
+      </section>
+
+      <div class="bottom-stage">
+        <div class="outro-pill" id="outro-pill">
+          <span class="dot" style="width:9px;height:9px;border-radius:50%;background:var(--accent-mint)"></span>
+          <span>follow <span class="handle">@vulgofoobar</span></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Deterministic 24fps timeline matching BRAND_SYSTEM.md (720x1280, 10.0s = 240 frames)
+    (function () {
+      const prompt = 'whats peers?';
+
+      // Stepped SNES-delay LLM stream timeline (relative to streamStart = 4.2s)
+      // Mixes slow console token bursts + brief micro-stutters on punctuation
+      const replyText =
+        'people connected to the same torrent. peers = leech + seed. leech: downloading. seed: uploading.';
+
+      // Precompute deterministic stepped reveal events so graphics update at retro ~8-9Hz SNES ticks
+      // Stream runs from streamT = 0.30s (4.50s) to ~3.55s (7.75s), leaving 0.75s hold before 8.5s power-off
+      const streamTicks = [];
+      {
+        let idx = 0;
+        let tCursor = 0.30;
+        const chunks = [
+          'people ', 'con', 'nect', 'ed ', 'to ', 'the ', 'same ', 'tor', 'rent.', ' ',
+          'peers ', '= ', 'leech ', '+ ', 'seed.', ' ',
+          'leech: ', 'down', 'load', 'ing.', ' ',
+          'seed: ', 'up', 'load', 'ing.'
+        ];
+        for (const chunk of chunks) {
+          idx += chunk.length;
+          streamTicks.push({ t: tCursor, len: idx });
+          const isPause = /[.=:]$/.test(chunk.trim());
+          tCursor += isPause ? 0.20 : 0.11;
+        }
+      }
+
+      const titleEl = document.getElementById('scene-title');
+      const chatEl = document.getElementById('scene-chat');
+      const chatViewportEl = document.getElementById('chat-viewport');
+      const pressStartEl = document.getElementById('press-start');
+      const typedPromptEl = document.getElementById('typed-prompt');
+      const inputTextEl = document.getElementById('input-text');
+      const inputPillEl = document.getElementById('input-pill');
+      const cursorBarEl = document.getElementById('cursor-bar');
+      const sendBtnEl = document.getElementById('send-btn');
+      const chatIdleEl = document.getElementById('chat-idle');
+      const userBubbleEl = document.getElementById('user-bubble');
+      const assistantEl = document.getElementById('assistant-stream');
+      const keyboardEl = document.getElementById('snes-keyboard');
+      const beamOverlayEl = document.getElementById('poweroff-beam');
+      const beamLineEl = document.getElementById('beam-line');
+      const glitchEl = document.getElementById('crt-glitch');
+      const outroPillEl = document.getElementById('outro-pill');
+      const powerLedEl = document.getElementById('power-led');
+      const keys = Array.from(document.querySelectorAll('#snes-keyboard .key'));
+
+      function clearKeys() {
+        keys.forEach((k) => k.classList.remove('active'));
+      }
+
+      function highlightKey(ch) {
+        clearKeys();
+        const match = keys.find((k) => k.dataset.k === ch);
+        if (match) match.classList.add('active');
+      }
+
+      function easeOutBack(x) {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      }
+
+      function renderAt(t) {
+        // Quick glitch wipe right at the title -> chat cut (1.42s - 1.54s)
+        glitchEl.classList.toggle('active', t >= 1.42 && t < 1.54);
+
+        // Scene 1: Title Screen (0.0s - 1.5s, crt_screen1.png)
+        if (t < 1.5) {
+          titleEl.classList.add('active');
+          chatEl.classList.remove('active');
+          beamOverlayEl.classList.remove('active');
+          outroPillEl.classList.remove('visible');
+          powerLedEl.style.opacity = '1';
+          const flashOn = (t >= 0.88 && t < 1.08) || t >= 1.20;
+          pressStartEl.classList.toggle('flash-gold', flashOn);
+          return;
+        }
+
+        // Scene 2 & 3: Chat Screen (1.5s - 8.5s)
+        if (t < 8.5) {
+          titleEl.classList.remove('active');
+          chatEl.classList.add('active');
+          beamOverlayEl.classList.remove('active');
+          outroPillEl.classList.remove('visible');
+          powerLedEl.style.opacity = '1';
+
+          // 1.5s - 2.0s: Idle chat screen (crt_screen2.png)
+          if (t < 2.0) {
+            keyboardEl.classList.remove('hidden');
+            chatViewportEl.classList.remove('stream-mode');
+            inputPillEl.classList.remove('bottom-docked');
+            chatIdleEl.style.display = 'block';
+            userBubbleEl.style.display = 'none';
+            assistantEl.style.display = 'none';
+            typedPromptEl.textContent = 'Ask anything';
+            inputTextEl.classList.add('placeholder');
+            cursorBarEl.style.display = 'none';
+            sendBtnEl.classList.remove('ready', 'pressed');
+            clearKeys();
+            return;
+          }
+
+          // 2.0s - 4.2s: SNES keyboard typing "whats peers?" + send tap (crt_screen3.png)
+          if (t < 4.2) {
+            keyboardEl.classList.remove('hidden');
+            chatViewportEl.classList.remove('stream-mode');
+            inputPillEl.classList.remove('bottom-docked');
+            chatIdleEl.style.display = 'block';
+            userBubbleEl.style.display = 'none';
+            assistantEl.style.display = 'none';
+            inputTextEl.classList.remove('placeholder');
+            cursorBarEl.style.display = 'inline-block';
+
+            const typeT = t - 2.0; // 0.0 -> 2.2s
+            if (typeT < 1.92) {
+              // 12 chars over 1.92s = 0.16s per keystroke (~4 frames @ 24fps)
+              const stepFloat = (typeT / 1.92) * prompt.length;
+              const charIdx = Math.min(prompt.length, Math.floor(stepFloat) + 1);
+              const subPhase = stepFloat - Math.floor(stepFloat);
+              typedPromptEl.textContent = prompt.slice(0, charIdx);
+              // Release highlight on the final 20% of each keystroke so repeated keys ("ee") visibly re-trigger
+              if (subPhase < 0.8) {
+                highlightKey(prompt[charIdx - 1]);
+              } else {
+                clearKeys();
+              }
+              sendBtnEl.classList.toggle('ready', charIdx === prompt.length);
+              sendBtnEl.classList.remove('pressed');
+            } else {
+              // 3.92s - 4.20s: Send key ("^") lights up gold on keyboard + send pill
+              typedPromptEl.textContent = prompt;
+              highlightKey('send');
+              sendBtnEl.classList.add('ready', 'pressed');
+            }
+            return;
+          }
+
+          // 4.2s - 8.5s: Keyboard dismissed, slow SNES-delay LLM stream (crt_screen4.png)
+          keyboardEl.classList.add('hidden');
+          clearKeys();
+          chatViewportEl.classList.add('stream-mode');
+          inputPillEl.classList.add('bottom-docked');
+          chatIdleEl.style.display = 'none';
+          userBubbleEl.style.display = 'block';
+          userBubbleEl.textContent = prompt;
+          assistantEl.style.display = 'block';
+
+          typedPromptEl.textContent = 'Ask anything';
+          inputTextEl.classList.add('placeholder');
+          cursorBarEl.style.display = 'none';
+          sendBtnEl.classList.remove('ready', 'pressed');
+
+          const streamT = t - 4.2; // 0.0 -> 4.3s
+          let revealedLen = 0;
+          for (const tick of streamTicks) {
+            if (streamT >= tick.t) revealedLen = tick.len;
+          }
+          const visibleText = replyText.slice(0, revealedLen);
+          const blinkOn = Math.floor(streamT * 4) % 2 === 0 || revealedLen < replyText.length;
+          assistantEl.innerHTML =
+            visibleText +
+            (blinkOn ? '<span class="stream-cursor"></span>' : '');
+          return;
+        }
+
+        // Scene 4: CRT Power-Off Collapse Outro (8.5s - 10.0s)
+        titleEl.classList.remove('active');
+        chatEl.classList.remove('active');
+        beamOverlayEl.classList.add('active');
+        outroPillEl.classList.add('visible');
+        powerLedEl.style.opacity = '0.25';
+
+        const outT = t - 8.5; // 0.0 -> 1.5s
+        if (outT < 0.28) {
+          const p = outT / 0.28;
+          beamLineEl.style.transform = `scaleX(${1 - p * 0.96}) scaleY(${1 - p * 0.6})`;
+          beamLineEl.style.opacity = '1';
+        } else {
+          beamLineEl.style.opacity = '0';
+        }
+
+        const pillP = Math.min(1, Math.max(0, (outT - 0.18) / 0.35));
+        const pillScale = pillP === 0 ? 0.85 : easeOutBack(pillP);
+        outroPillEl.style.opacity = String(pillP);
+        outroPillEl.style.transform = `scale(${pillScale.toFixed(4)})`;
+      }
+
+      window.__renderCompositionAt = renderAt;
+      const start = performance.now();
+      function loop(now) {
+        const elapsed = ((now - start) / 1000) % 10;
+        renderAt(elapsed);
+        requestAnimationFrame(loop);
+      }
+      renderAt(0);
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

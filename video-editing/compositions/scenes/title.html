@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>til for snes // title screen</title>
+  <style>
+    @font-face {
+      font-family: 'Silkscreen';
+      src: url('../../assets/fonts/Silkscreen-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: 'Silkscreen';
+      src: url('../../assets/fonts/Silkscreen-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 832px;
+      height: 624px;
+      overflow: hidden;
+      background: #202024;
+      color: #ECECF0;
+      font-family: 'Silkscreen', monospace;
+      text-transform: lowercase;
+      -webkit-font-smoothing: none;
+    }
+
+    .crt-screen {
+      position: relative;
+      width: 832px;
+      height: 624px;
+      background: radial-gradient(circle at 50% 42%, #25252B 0%, #1D1D21 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 48px;
+      border-radius: 16px;
+    }
+
+    .crt-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      z-index: 10;
+    }
+
+    .crt-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.65);
+      border-radius: 16px;
+      z-index: 11;
+    }
+
+    .title-main {
+      font-size: 92px;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      color: #ECECF0;
+      text-shadow: 0 0 8px rgba(236, 236, 240, 0.16);
+    }
+
+    .title-sub {
+      margin-top: 8px;
+      font-size: 38px;
+      line-height: 1.1;
+      color: #C8C8D0;
+      text-shadow: 0 0 6px rgba(200, 200, 208, 0.12);
+    }
+
+    .snes-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: 26px 0 28px;
+    }
+
+    .snes-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .dot-red { background: #D83B3B; }
+    .dot-yellow { background: #E5B82E; }
+    .dot-green { background: #38A852; }
+    .dot-blue { background: #4572D6; }
+
+    .tagline-primary {
+      font-size: 20px;
+      line-height: 1.45;
+      color: #ECECF0;
+    }
+
+    .tagline-secondary {
+      font-size: 18px;
+      line-height: 1.45;
+      color: #8E8E96;
+    }
+
+    .press-start {
+      margin-top: 52px;
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: #70707A;
+      animation: pressStartPulse 1.4s steps(2, end) infinite;
+    }
+
+    .press-start.active {
+      color: #FFD303;
+      text-shadow: 0 0 12px rgba(255, 211, 3, 0.45);
+    }
+
+    .footer {
+      margin-top: 34px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #7A7A84;
+    }
+
+    .footer .muted {
+      color: #62626C;
+    }
+
+    @keyframes pressStartPulse {
+      0%, 49% { opacity: 0.55; }
+      50%, 100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="crt-screen" data-scene="title">
+    <h1 class="title-main">til</h1>
+    <div class="title-sub">for snes</div>
+
+    <div class="snes-dots" aria-hidden="true">
+      <span class="snes-dot dot-red"></span>
+      <span class="snes-dot dot-yellow"></span>
+      <span class="snes-dot dot-green"></span>
+      <span class="snes-dot dot-blue"></span>
+    </div>
+
+    <p class="tagline-primary">tangent discoveries</p>
+    <p class="tagline-secondary">an unofficial learning experiment</p>
+
+    <div class="press-start active">press start</div>
+
+    <footer class="footer">
+      <div>by @vulgofoobar</div>
+      <div class="muted">select: about</div>
+    </footer>
+
+    <div class="crt-scanlines"></div>
+    <div class="crt-vignette"></div>
+  </main>
+</body>
+</html>
