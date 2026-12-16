@@ -127,13 +127,13 @@ reference the new tagent discoveries notes on my `06. main notes / space repetit
 
 ## 2. ai based micro blog posts generator
 
-I need a skill named `/blog-post-generator` where I can mention an obsidian tangent discovery note file and from that the bot read its content then it create 3 separated and concise TIL micro blog posts. one for mastodon, one for bluesky and one for linkedin format. show me the each file output before anything. after that by using mcp servers post it on each social media (mastodon, bluesky and linkedin).
+I need a skill named `/blog-post-generator` where I can mention an obsidian tangent discovery note file and from that the bot read its content then it create 3 separated and concise TIL micro blog posts. one for mastodon, one for bluesky and one for linkedin format. show me each output before anything. after that by using mcp servers post it on each social media (mastodon, bluesky and linkedin).
 
 ### 2.1 hashtags
 
 for a blog post, read the content and include the most suitable tags. consider those in characters count as the tags also counts as characters. tags include (but not limited to):
 
-`#ai`, `#mcp`, `#devlife`, `#learninginpubli`, `#fedhire`, `#database`, `#performance`, `#ruby`, `#softwareengineer`, `#git`, `#linux`, `#privacy`, `#memorymanagement` and `#softwarearchitecture`
+`#ai`, `#mcp`, `#devlife`, `#learninginpublic`, `#fedhire`, `#database`, `#performance`, `#ruby`, `#softwareengineer`, `#git`, `#linux`, `#privacy`, `#memorymanagement` and `#softwarearchitecture`
 
 for each social media format consider the following rules:
 
