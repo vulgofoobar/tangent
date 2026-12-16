@@ -7,7 +7,7 @@ Used by `tools/yt.py` for views, likes, comments, channel uploads and search. Fr
 3. Go to **https://console.cloud.google.com/apis/library/youtube.googleapis.com** → click **Enable**.
 4. Go to **APIs & Services → Credentials** (https://console.cloud.google.com/apis/credentials) → **+ Create credentials → API key**. Copy the key it shows.
 5. Recommended: click the new key → under **API restrictions** choose **Restrict key** → tick **youtube Data API v3** → **Save**. (Then the key can't be used for anything else if it ever leaks.)
-6. Copy `tools/.env.example` to `tools/.env` and paste it after the `=`:
+6. Copy `.env.example` to `.env` and paste it after the `=`:
    ```
    YOUTUBE_API_KEY=AIza...your key...
    ```
@@ -18,4 +18,4 @@ Used by `tools/yt.py` for views, likes, comments, channel uploads and search. Fr
    ```
    You should see "Stop Studying Programming (do this instead)" with its view count.
 
-No billing or card is needed for this API. Never paste the key into chat, a script, or anything you upload or share; `tools/.env` is the only place it lives.
+No billing or card is needed for this API. Never paste the key into chat, a script, or anything you upload or share; `.env` is the only place it lives.

@@ -12,7 +12,7 @@ description: Deep-analyze a whole youtube channel (your own or a competitor's) o
 - Format: long-form, Shorts, or both.
 
 ## Gather with `tools/yt.py` (free)
-1. `python tools/yt.py channel <channel> --days 60 --json` (`--long` / `--shorts` to filter): subs, the uploads in range with views, likes, comments and duration, and each video's **outlier ×** = views ÷ the median in that window. Needs the API key in `tools/.env`; if it's missing, stop and point to `tools/YT_API_KEY_SETUP.md`.
+1. `python tools/yt.py channel <channel> --days 60 --json` (`--long` / `--shorts` to filter): subs, the uploads in range with views, likes, comments and duration, and each video's **outlier ×** = views ÷ the median in that window. Needs the API key in `.env`; if it's missing, stop and point to `tools/YT_API_KEY_SETUP.md`.
 2. Split into **winners** (outlier ≥ 2×) and **the rest**.
 3. For every winner plus about 5 average videos: `python tools/yt.py transcript <url>` and take the **first ~20 seconds** (the hook) and the structure.
 4. Top 1-3 winners: `python tools/yt.py watch <url>` and read the contact sheets for format, visuals and packaging.

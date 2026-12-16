@@ -7,7 +7,7 @@ description: Build and use a data-backed hook rubric - extract real hooks from w
 
 ## 1. Build or refresh the rubric (`brand/hook_rubric.md`)
 1. Source channels: the creator's own winners first; if there are few, one or two competitors from `brand/about_me/competitors.md` or a channel they name.
-2. Pick winners (outlier ≥ 2×) with `python tools/yt.py channel <channel> --days 180 --json` (API key in `tools/.env`); reuse `research/*` notes if a channel analysis already exists.
+2. Pick winners (outlier ≥ 2×) with `python tools/yt.py channel <channel> --days 180 --json` (API key in `.env`); reuse `research/*` notes if a channel analysis already exists.
 3. For each winner, `python tools/yt.py transcript <url>` (no key needed): copy the **exact first ~15-20 s**, the title and the thumbnail text (read frames 0001-0003 from `python tools/yt.py watch <url>` for the on-screen hook). Aim for 15-30 hooks.
 4. Cluster them: what pattern opens each one (then-vs-now, bold claim against common belief, personal confession, question, number or result first, story in motion), what the visual does, how fast the tension rises, when the "why stay" promise lands.
 5. Merge with the fixed principles below and with the `script` skill. Write **15-20 numbered rules**, each with one real example and its source video.

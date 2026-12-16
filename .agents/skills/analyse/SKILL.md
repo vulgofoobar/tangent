@@ -11,7 +11,7 @@ description: Full research breakdown of one youtube video saved as its own Canva
 
 ## 2. Watch it, don't only read it
 - `python tools/yt.py watch <url>`: frames every 2 s, contact sheets and transcript in `research/<id>/`. **Read every contact sheet in order** and line it up with the transcript, so the "Visual & Retention Strategy" column comes from what's really on screen.
-- `python tools/yt.py video <url>` for views, length and date. *(needs the API key in `tools/.env`)*
+- `python tools/yt.py video <url>` for views, length and date. *(needs the API key in `.env`)*
 - Sound: Claude can't hear by default. Infer it from transcript tags like [music] and say it's inferred.
 
 ## 3. The doc (this exact layout)

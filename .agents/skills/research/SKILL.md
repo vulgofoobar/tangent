@@ -34,7 +34,7 @@ Saved: <YYYY-MM-DD>
 If the doc's table is missing the Thumbnail or Analysis column, ask once before adding them. Never delete or reorder the creator's rows.
 
 ## 3. For each link
-1. Stats: `python tools/yt.py video <url>` (views, publish date) and `python tools/yt.py channel <channel> --days 120` (subs, median, this video's **outlier ×**). *(needs the API key in `tools/.env`)*
+1. Stats: `python tools/yt.py video <url>` (views, publish date) and `python tools/yt.py channel <channel> --days 120` (subs, median, this video's **outlier ×**). *(needs the API key in `.env`)*
 2. **VPH** (views per hour) = views ÷ hours since publish, rounded. Add "(still growing)" if it's under a week old.
 3. Thumbnail: `python tools/thumbs.py <url>` → `research/thumbnails/<id>.jpg`. A channel or playlist link: `python tools/thumbs.py <url> --max 30`, then ask which videos go in the table (best outliers first) before adding 30 rows.
 4. The one-line description: from the title and thumbnail. Read the transcript (`python tools/yt.py transcript <url>`) only if the title doesn't make it clear.

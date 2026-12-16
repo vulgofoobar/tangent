@@ -6,7 +6,7 @@ description: Analyze a reference youtube video or Short (why it went viral, its 
 # Reference video breakdown
 
 ## 1. Gather with `tools/yt.py` (free)
-- `python tools/yt.py video <url>`: views, likes, comments, duration, publish date. *(needs the API key in `tools/.env`)*
+- `python tools/yt.py video <url>`: views, likes, comments, duration, publish date. *(needs the API key in `.env`)*
 - `python tools/yt.py channel <channelId|@handle> --days 120`: the channel's other uploads and each one's **outlier ×** (views ÷ channel median), to see how far above normal the video is. *(key)*
 - `python tools/yt.py watch <url> [--lang xx]`: **watch the whole video**. Downloads ≤480p into `research/<id>/`, saves a frame every 2 s plus contact sheets (12 frames per image) and the transcript. **Read every sheet** in order and line it up with the transcript to log the hook (exact words + what's on screen), every visual change, cut rhythm, on-screen text style, b-roll, structure and CTA. For one moment, read the single frames (frame k = (k-1)×2 s). No key needed.
 - Sound: Claude can't hear by default. Infer sound effects and music from transcript tags ([music]) and cut moments, and say it's inferred. With earshot installed (see README), run its `timeline` on the downloaded video to actually check the sound.

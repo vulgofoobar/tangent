@@ -1,5 +1,5 @@
 # youtube research tool. youtube Data API v3 for numbers, yt-dlp for captions/video, ffmpeg for frames, faster-whisper as transcript fallback.
-# Key: tools/.env -> YOUTUBE_API_KEY=...  (only video/channel/comments/search need it; transcript/watch work without)
+# Key: .env -> YOUTUBE_API_KEY=...  (only video/channel/comments/search need it; transcript/watch work without)
 # Usage (run from anywhere):
 #   python tools/yt.py video <url|id> [more...]            stats for videos
 #   python tools/yt.py channel <@handle|url|id> [--days 60] [--max 200] [--shorts|--long]   uploads + outlier score (views / channel median)
@@ -17,11 +17,11 @@ REFS = os.path.join(ROOT, 'research')
 
 def key():
     k = os.environ.get('YOUTUBE_API_KEY')
-    env = os.path.join(ROOT, 'tools', '.env')
+    env = os.path.join(ROOT, '.env')
     if not k and os.path.exists(env):
         for line in open(env, encoding='utf-8'):
             if line.strip().startswith('YOUTUBE_API_KEY='): k = line.split('=', 1)[1].strip().strip('"\'')
-    if not k: sys.exit('No YOUTUBE_API_KEY. Paste it into tools/.env as: YOUTUBE_API_KEY=your_key  (see tools/YT_API_KEY_SETUP.md)')
+    if not k: sys.exit('No YOUTUBE_API_KEY. Paste it into .env as: YOUTUBE_API_KEY=your_key  (see tools/YT_API_KEY_SETUP.md)')
     return k
 
 def api():

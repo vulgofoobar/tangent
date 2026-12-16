@@ -13,7 +13,7 @@ Updated: 2026-11-28
 - OS: macOS
 - Project workspace: tangent/
 - Python scripts in tools/ (yt.py, thumbs.py, reel_fetch.py, script_check.py)
-- youtube API key in tools/.env — never print, paste or upload it
+- youtube API key in .env — never print, paste or upload it
 - FFmpeg installed
 - Run scripts with `python` (not python3)
 

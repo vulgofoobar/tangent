@@ -11,7 +11,7 @@ description: Find the exact video where a creator broke out (a sudden spike afte
 - Long-form, Shorts, or both.
 
 ## Run
-1. `python tools/yt.py channel <id|@handle> --days 730 --max 500 --json`: every video in range with views and publish date (needs the API key in `tools/.env`; ~1 unit per 50 videos).
+1. `python tools/yt.py channel <id|@handle> --days 730 --max 500 --json`: every video in range with views and publish date (needs the API key in `.env`; ~1 unit per 50 videos).
 2. Sort by date. Compute a rolling median of the previous 5-10 videos; a **breakout** is a video at ≥ 3× that median, especially when the videos after it stay higher (a new baseline, not a one-off). These are today's view totals, not views at the time: older videos had longer to grow, so say so.
 3. Subscriber history isn't in the API. If the growth curve matters, read the channel's public Social Blade page and say it's from there.
 4. Pick the main breakout (plus up to 2 smaller ones). For each, compare it with the 5 videos before it: topic, title, thumbnail, length, hook (`python tools/yt.py transcript <url>`, first ~20 s), format, posting time. Run `python tools/yt.py watch <url>` on the breakout only and read its contact sheets.
