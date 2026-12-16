@@ -1,20 +1,24 @@
 # tangent
 
-```
-██████ ██ ██     
-  ██   ██ ██     
-  ██   ██ ██████
-```
+![til](./til.png)
 
-*tangent* is a collection of lightweight, code‑driven tools for (1) extracting and organizing tangent discoveries from your notes, (2) turning those discoveries into short, platform‑specific micro‑blog posts, and (3) programmatically creating vertical short videos with a retro SNES‑style aesthetic.
+*tangent* is a collection of code‑driven tools for (1) extracting and organizing tangent discoveries from my own notes, (2) turning those discoveries into short, platform‑specific micro‑blog posts, and (3) programmatically creating vertical short videos with a retro SNES‑style aesthetic.
 
 ## projects within this repo
 
-- **tangent organizer** – the `/create‑tangent‑discoveries` skill reads an Obsidian learning note, extracts each *see …* block and writes a separate markdown file for every discovery. 
+- **tangent organizer** – the `/create‑tangent‑discoveries` skill reads an Obsidian learning note, extracts each *see …* blocks and writes a separate markdown file for every discovery.
 - **micro‑blog generator** – the `/blog‑post‑generator` skill turns a discovery note into three ready‑to‑post drafts (mastodon, bluesky, linkedin) following the style guidelines in the specs.
-- **video‑editing** – a code‑as‑video workflow that builds vertical shorts (9:16, 24 fps) using HTML/CSS/GSAP and renders them with ffmpeg.  the output of the example "til for snes – what's peers?" can be previewed at `video‑editing/output/til‑snes‑peers.mp4` and the design system is documented in `video‑editing/brand/BRAND_SYSTEM.md`.
+- **video‑editing** – a code‑as‑video workflow that builds vertical shorts (9:16, 24 fps) using HTML/CSS/GSAP and renders them with ffmpeg. the output resides at `video‑editing/output/til‑snes‑peers.mp4` and the design system can be found in `video‑editing/brand/BRAND_SYSTEM.md`.
 
-## repository structure (full tree)
+## about this project
+
+this project is an experiment get to know how to work with ai.
+
+`tangent organizer` and `micro‑blog generator` were created using the zed agent, with both open and closed source ai models.
+
+`video‑editing` was created using antigravity cli with the `grill-me` skill.
+
+## repository structure
 
 ```
 .tangent/
@@ -26,8 +30,7 @@
 ├── brand/
 │   └── about_me/
 ├── docs/
-│   ├── specs.md
-│   └── rough‑notes‑index.md
+│   └── specs.md
 ├── research/
 ├── tools/
 ├── video‑editing/
@@ -46,12 +49,24 @@
 
 ## specification document
 
-see [docs/specs.md](file:///Users/ritalee/Documents/desenv/tangent/docs/specs.md).
+see [docs/specs.md](./docs/specs.md)
 
 ## workflows
 
 ### ia based bot organizer
+
+1. initial prompt request
+```text
+/create-tangent-discoveries for `what's selection sort?.md` file
+```
+
 ### ia based micro blog posts generator
+
+1. initial prompt request
+```text
+/blog-post-generator "what ; nil do? give an example.md"
+```
+
 ### ia short video editing
 
 ## references
