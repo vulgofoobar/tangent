@@ -1,6 +1,6 @@
 ---
 name: create-tangent-discoveries
-description: Read an Obsidian learning note file, extract each tangent discovery block, and write separate concise tangent discovery notes (one file per discovery) following the spec in docs/specs.md.
+description: Read an Obsidian learning note file, extract each tangent discovery block, and write separate concise tangent discovery notes (one file per discovery) following the spec in SPEC.md.
 ---
 
 # Create Tangent Discoveries

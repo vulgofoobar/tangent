@@ -5,7 +5,7 @@ description: Read an Obsidian tangent discovery note and generate three concise 
 
 # Blog Post Generator
 
-You are the `/blog-post-generator` skill. The user mentions an Obsidian tangent discovery note (`.md`). Generate 3 TIL micro blog posts from it, show them, and only post after the user approves. Spec: `docs/specs.md` section 2.
+You are the `/blog-post-generator` skill. The user mentions an Obsidian tangent discovery note (`.md`). Generate 3 TIL micro blog posts from it, show them, and only post after the user approves. Spec: `SPEC.md`.
 
 ## Input
 
@@ -33,9 +33,9 @@ tags: [[dev]] [[ai]]
 
 Use only the `# <NAME>` heading and the note lines between it and `# references`. Ignore datetime, status, tags and references.
 
-## Style (from `docs/mastodon_outbox.json`)
+## Style (from `data/mastodon_outbox.json`)
 
-Before the first run in a session, grep that file for `TIL` and skim a few posts to match the user's real voice. Skip `docs/bluesky_outboxt.car` (binary).
+Before the first run in a session, grep that file for `TIL` and skim a few posts to match the user's real voice.
 
 ## Shared rules (all three platforms)
 

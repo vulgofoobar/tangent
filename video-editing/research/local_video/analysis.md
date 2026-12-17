@@ -1,6 +1,6 @@
 # youtube Research Breakdown: TIL for SNES – What's Peers?
 
-**Local file** · 10 seconds · 720×1280 (vertical short) · `video-editing/assets/references/video.mp4`
+**Local file** · 10 seconds · 720×1280 (vertical short) · `assets/references/video.mp4`
 
 ---
 

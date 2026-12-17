@@ -8,7 +8,7 @@
 
 - **tangent organizer** – the `/create‑tangent‑discoveries` skill reads an Obsidian learning note, extracts each *see …* blocks and writes a separate markdown file for every discovery.
 - **micro‑blog generator** – the `/blog‑post‑generator` skill turns a discovery note into three ready‑to‑post drafts (mastodon, bluesky, linkedin) following the style guidelines in the specs.
-- **video‑editing** – a code‑as‑video workflow that builds vertical shorts (9:16, 24 fps) using HTML/CSS/GSAP and renders them with ffmpeg. the output resides at `video‑editing/output/til‑snes‑peers.mp4` and the design system can be found in `video‑editing/brand/BRAND_SYSTEM.md`.
+- **video-editing** – a code‑as‑video workflow that builds vertical shorts (9:16, 24 fps) using HTML/CSS/GSAP and renders them with ffmpeg. the output resides at `video-editing/assets/output/til-snes-peers.mp4` and the design system can be found in `video-editing/brand/BRAND_SYSTEM.md`.
 
 ## about this project
 
@@ -16,40 +16,24 @@ this project is an experiment get to know how to work with ai.
 
 `tangent organizer` and `micro‑blog generator` were created using the zed agent, with both open and closed source ai models.
 
-`video‑editing` was created using antigravity cli with the `grill-me` skill.
+`video-editing` was created using antigravity cli with the `grill-me` skill.
 
 ## repository structure
 
+each project is self-contained: open its folder on its own so only its skills and rules are loaded.
+
 ```
-.tangent/
-├── .agents/
-│   └── skills/
-│       ├── about‑me/
-│       ├── analyse/
-│       └── create‑tangent‑discoveries/
-├── brand/
-│   └── about_me/
-├── docs/
-│   └── specs.md
-├── research/
-├── tools/
-├── video‑editing/
-│   ├── STORYBOARD.md
-│   ├── assets/
-│   │   ├── audio/
-│   │   ├── graphics/
-│   │   ├── fonts/
-│   │   └── references/
-│   ├── brand/
-│   │   └── BRAND_SYSTEM.md
-│   ├── compositions/
-│   └── output/
-└── README.md
+tangent/
+├── organizer/        # SPEC.md, AGENTS.md, .agents/skills/create-tangent-discoveries
+├── microblog/        # SPEC.md, AGENTS.md, .agents/skills/blog-post-generator, data/
+└── video-editing/    # SPEC.md, CLAUDE.md, .agents/skills/*, brand/, research/, tools/, assets/, compositions/
 ```
 
-## specification document
+## specification documents
 
-see [docs/specs.md](./docs/specs.md)
+- [organizer/SPEC.md](./organizer/SPEC.md)
+- [microblog/SPEC.md](./microblog/SPEC.md)
+- [video-editing/SPEC.md](./video-editing/SPEC.md)
 
 ## workflows
 
