@@ -55,8 +55,8 @@ Before the first run in a session, grep that file for `TIL` and skim a few posts
   ````
 - Strip other markdown (`**bold**`, etc.). Expand shorthand like `n` to `and`, `w` to `with`.
 - Never invent facts. Use only what is in the note.
-- Closing line, always placed right before the hashtags: `additionally, I'm still available for hire. let's talk!`
-- Hashtags: read the content and pick the most suitable ones. Examples (not exclusive): `#ai #mcp #devlife #learninginpublic #fedhire #database #performance #ruby #softwareengineer #git #linux #privacy #memorymanagement #softwarearchitecture`. Always include `#fedhire` on mastodon and bluesky only, never on linkedin. Always include `#hire #rubyjobsworldwide #backendjobs` on linkedin (in addition to the content-based tags). Hashtags count toward the character limit.
+- Closing line, always placed right before the hashtags: `I'm still available for hire. let's talk!`
+- Hashtags: read the content and pick the most suitable ones. Examples (not exclusive): `#ai #mcp #devlife #learninginpublic #fedhire #database #performance #ruby #softwareengineer #git #linux #privacy #memorymanagement #softwarearchitecture`. Always include `#fedhire` on mastodon only, never on bluesky or linkedin. Always include `#hire #rubyjobsworldwide #backendjobs` on linkedin (in addition to the content-based tags). Hashtags count toward the character limit.
 
 ## Per platform
 
@@ -66,12 +66,14 @@ Before the first run in a session, grep that file for `TIL` and skim a few posts
 | bluesky | 300 chars max | informal | none |
 | linkedin | no hard limit, keep it short | formal | starts with `✨ TIL` |
 
-- Count characters of the final text (hashtags and closing line included). If over the limit, shorten the note lines, then drop the least relevant hashtags. Never cut the closing line, or the required hire tags (`#fedhire` on mastodon/bluesky; `#hire #rubyjobsworldwide #backendjobs` on linkedin).
+- Count characters of the final text (hashtags and closing line included). If over the limit, shorten the note lines, then drop the least relevant hashtags. Never cut the closing line, or the required hire tags (`#fedhire` on mastodon; `#hire #rubyjobsworldwide #backendjobs` on linkedin).
 - Report the char count next to each post.
 
 ## Steps
 
-1. Read the mentioned note. If the file is not found or has no `# <name>` heading, say so and stop.
+1. Read the mentioned note through the **Obsidian MCP tools** (`vault_read`, `search_simple`, etc.). Never read the vault directly from disk (no `mdfind`, `cat`, `find` or reading iCloud/vault paths in the terminal); other copies of the note on disk (e.g. in other repos) may be stale or unrelated.
+   - If the Obsidian MCP tools are missing, fail, or can't find the note: **tell the user first** that the Obsidian MCP connection isn't working, then investigate why (is Obsidian running, is the Local REST API plugin enabled, is the MCP server configured in Zed `context_servers`, is `OBSIDIAN_API_KEY` in `.env` set; never print the key). Do not work around it by reading the vault from disk.
+   - If the MCP works but the file is not found or has no `# <name>` heading, say so and stop.
 2. Generate the 3 posts.
 3. **Show all three** (with char counts), separated by `---`, and ask: post all, post some, or edit? Do NOT post before an explicit yes.
 4. After approval, post via the **Typefully MCP server** (the only posting route; covers mastodon, bluesky and linkedin):
@@ -92,6 +94,6 @@ Before the first run in a session, grep that file for `TIL` and skim a few posts
 
 ## Notes
 
-- Spec inconsistencies resolved here: closing line uses the rule text (`additionally, I'm still available for hire. let's talk!`, which keeps the capital `I` in `I'm`); the `#learninginpubli` tag in the spec is treated as a typo for `#learninginpublic`; linkedin hashtags are content-based plus the fixed `#hire #rubyjobsworldwide #backendjobs` (no `#fedhire`), not the list in the spec example. Ask the user if they want any of this changed.
+- Spec inconsistencies resolved here: closing line uses the rule text (`I'm still available for hire. let's talk!`, which keeps the capital `I` in `I'm`); the `#learninginpubli` tag in the spec is treated as a typo for `#learninginpublic`; linkedin hashtags are content-based plus the fixed `#hire #rubyjobsworldwide #backendjobs` (no `#fedhire`; also none on bluesky), not the list in the spec example. Ask the user if they want any of this changed.
 
 ponytail: char counting is done by the agent, not a script; upgrade path is a small counter (note: bluesky counts graphemes, mastodon counts URLs as 23 chars) if limits get hit often.

@@ -15,7 +15,7 @@ for each social media format consider the following rules:
 - text should be downcase, except "TIL" word
 - each <N_NOTE_LINE> should be written one after another separated by `;`
 - commas are only used to separate ideas within the same <N_NOTE_LINE>
-- I'm looking for my new gig, so before insert the hashtags, include the finish line `additionally, I'm still available for hire. let's talk!`
+- I'm looking for my new gig, so before insert the hashtags, include the finish line `I'm still available for hire. let's talk!`
 
 ### 2.4 mastodon
 
@@ -26,6 +26,7 @@ for each social media format consider the following rules:
 
 - character count: 300 chars max.
 - tone: informal
+- no `#fedhire`
 
 ### 2.4 linkedin
 
@@ -79,7 +80,7 @@ save dev write, test and maintain time; enhance ai capabilities
 
 I'm still available for hire. let's talk!
 
-#ai #devlife #fedhire
+#ai #devlife
 ```
 
 ---
